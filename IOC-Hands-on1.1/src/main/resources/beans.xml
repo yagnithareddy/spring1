@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+           http://www.springframework.org/schema/beans 
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context 
+           http://www.springframework.org/schema/context/spring-context.xsd">
+
+
+	<context:annotation-config />
+
+	<context:component-scan
+		base-package="com.example.myapp" />
+
+	<bean name="project1" class="com.deloitte.beans.Project">
+		<property name="projectId" value="1" />
+		<property name="projectName" value="Spring" />
+		<property name="duration" value="3" />
+	</bean>
+
+	<bean name="department1" class="com.deloitte.beans.Department">
+		<property name="deptId" value="12" />
+		<property name="deptName" value="microservices" />
+	</bean>
+
+	<bean name="employee" class="com.deloitte.beans.Employee">
+		<property name="empId" value="123" />
+		<property name="empName" value="yagnitha" />
+		<property name="jobTitle" value="AT" />
+		<property name="project" ref="project1" />
+		<property name="dept" ref="department1" />
+	</bean>
+</beans>
